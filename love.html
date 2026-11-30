@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{overflow:hidden}
+.script{font-family:'Great Vibes',cursive}
+
+/* PAGE 1 */
+#page1{
+  height:100vh;
+  background:linear-gradient(135deg,#ffc0d9,#ffb3e6,#c084fc,#a5b4fc);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.heart-bg{position:absolute;font-size:18px;opacity:.6;animation:floatUp 5s linear infinite}
+@keyframes floatUp{from{transform:translateY(100vh) rotate(0)}to{transform:translateY(-100px) rotate(360deg)}}
+
+.card1{
+  background:rgba(255,255,255,.92);width:340px;padding:32px 22px;
+  border-radius:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.2);
+  position:relative;z-index:2;
+}
+.card1 h1{font-family:'Great Vibes',cursive;font-size:38px;line-height:1.1;color:#333}
+.card1 h1 span{color:#ff4d6d}
+.card1 p{font-size:12px;color:#777;margin:10px 0 18px}
+.btn-yes{
+  width:100%;padding:13px;border:none;border-radius:30px;
+  background:#ff5a6e;color:#fff;font-weight:700;font-size:16px;cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,90,110,.4);
+}
+.btn-no{
+  width:100%;padding:12px;margin-top:10px;border:1.5px solid #ddd;border-radius:30px;
+  background:#fff;color:#333;cursor:pointer;position:relative;transition:.2s;
+}
+.logo{position:absolute;top:15px;left:15px;font-family:'Great Vibes',cursive;font-size:22px;color:#fff}
+.logo span{color:#ff4d6d}
+
+/* PAGE 2 */
+#page2{display:none;height:100vh;position:relative;overflow:hidden;background:#000;color:#fff}
+.bg-car{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80') center/cover;
+  filter:brightness(.55);
+}
+.content{
+  position:relative;z-index:2;height:100vh;display:flex;align-items:center;justify-content:center;
+}
+.love-box{
+  width:88%;max-width:520px;background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);
+  border-radius:22px;padding:22px;text-align:center;
+}
+.love-box h2{font-family:'Great Vibes',cursive;font-size:44px;font-weight:400}
+.love-box p{font-size:13px;line-height:1.7;color:#e5e7eb;margin:10px 0}
+.music{
+  background:#fff;color:#111;border-radius:30px;padding:10px 14px;
+  display:flex;align-items:center;gap:10px;margin:14px 0;
+}
+.music button{width:32px;height:32px;border-radius:50%;border:none;background:#111;color:#fff;cursor:pointer}
+.music input{flex:1}
+.footer-text{font-family:'Great Vibes',cursive;font-size:30px;margin-top:12px}
+
+/* Floating photos */
+.photo{
+  position:absolute;width:90px;height:110px;object-fit:cover;
+  border-radius:16px;border:3px solid #fff;box-shadow:0 10px 25px rgba(0,0,0,.5);
+  animation:floaty 4s ease-in-out infinite;z-index:3;
+}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.p1{top:8%;left:4%}.p2{top:12%;right:4%}.p3{bottom:18%;left:3%}.p4{bottom:22%;right:3%}.p5{top:45%;left:1%}.p6{top:48%;right:1%}
+
+@media(max-width:600px){.photo{width:62px;height:78px}.love-box h2{font-size:34px}}
+</style>
+</head>
+<body>
+
+<div class="logo">Morris ❤️ yvonne</div>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <div class="card1">
+    <h1>Would you like to see <br>how special you are to me? <span>❤️</span></h1>
+    <p>There is a surprise waiting for you. Click Yes to continue.</p>
+    <button class="btn-yes" onclick="goToPage2()">Yes ❤️</button>
+    <button class="btn-no" id="noBtn" onmouseover="runAway()" onclick="runAway()">No 💔</button>
+    <p style="margin-top:12px;font-size:11px">Made with ❤️ for you</p>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+  <div class="bg-car"></div>
+
+  <!-- REPLACE THESE WITH YOUR PHOTOS -->
+  <img class="photo p1" src="photo1.jpeg">
+  <img class="photo p2" src="photo2.jpeg">
+  <img class="photo p3" src="photo3.jpeg">
+  <img class="photo p4" src="photo4.jpeg">
+  <img class="photo p5" src="photo5.jpeg">
+  <img class="photo p6" src="photo6.jpeg">
+
+  <div class="content">
+    <div class="love-box">
+      <h2>Speech from my heart</h2>
+      <p>Thanks for your understanding, my love. I just want you to know that<br>
+      you mean the world to me. Every day with you feels like a blessing.<br>
+      You are my happiness, my peace, my home. I promise to love you,<br>
+      protect you and stand by you always. You are not just my love,<br>
+      you are part of me. I love you so much ❤️</p>
+
+      <div class="music">
+        <button id="playBtn" onclick="toggleMusic()">▶</button>
+        <span style="font-size:12px;font-weight:600">Our Song 🎶</span>
+        <input type="range" value="30">
+        <span style="font-size:12px">0:45</span>
+      </div>
+
+      <div class="footer-text">Wewe ni wangu peke yangu 🌹😍</div>
+      <p style="font-size:11px;opacity:.8">always ❤️</p>
+    </div>
+  </div>
+</div>
+
+<audio id="song" loop>
+  <source src="audio.mpeg">
+</audio>
+
+<script>
+// Floating hearts on page 1
+for(let i=0;i<20;i++){
+  let s=document.createElement('div');
+  s.className='heart-bg';
+  s.innerHTML='❤️';
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*5)+'s';
+  s.style.fontSize=(12+Math.random()*18)+'px';
+  document.getElementById('page1').appendChild(s);
+}
+
+// No button runs away - like in your video
+function runAway(){
+  let btn=document.getElementById('noBtn');
+  btn.style.position='fixed';
+  btn.style.left=Math.random()*70+'vw';
+  btn.style.top=Math.random()*70+'vh';
+  btn.style.zIndex='99';
+}
+
+function goToPage2(){
+  document.getElementById('page1').style.display='none';
+  document.getElementById('page2').style.display='block';
+  document.getElementById('song').play();
+  document.getElementById('playBtn').innerText='⏸';
+}
+
+let playing=false;
+function toggleMusic(){
+  let a=document.getElementById('song');
+  if(playing){a.pause();document.getElementById('playBtn').innerText='▶';}
+  else{a.play();document.getElementById('playBtn').innerText='⏸';}
+  playing=!playing;
+}
+</script>
+</body>
+</html>
